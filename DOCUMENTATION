@@ -1,0 +1,66 @@
+Online Library Management System
+This  a C++ console-based program that models the basic operations of a library. It allows managing books and users while supporting actions such as borrowing, returning, and searching for books.
+
+  MAIN COMPONENTS OF THE SYSTEMS
+
+Book: Represents a single book in the library.
+User: Represents a library member.
+Library:Acts as a manager that handles book collections and user activities.
+
+The Library class functions as the central hub, coordinating all operations between books and users.
+
+ Class Details;Book
+
+Purpose:To store book information and track whether a book is available.
+
+id : Unique identifier for the book
+title : Name of the book
+ author : Author of the book
+isBorrowed : Boolean flag indicating if the book is borrowed
+
+Key Functions:
+borrowBook() : Marks the book as borrowed
+returnBook() : Marks the book as available
+       USER
+
+Purpose:To store user details and keep track of borrowed books.
+ userId : Unique identifier for the user
+ name : User’s name
+ borrowedBooks : List of IDs of books currently borrowed
+
+Key Functions:
+
+borrowBook : Adds a book to the user’s borrowed list
+ returnBook : Removes a book from the borrowed list
+ Getter functions for user data
+         Library
+
+Purpose:To handle the management of books and users and implement the business logic of borrowing and returning.
+ books : Collection (e.g., vector) of all book objects
+users : Collection of all user objects
+
+Key Functions:
+
+ addBook() / removeBook() : Manage the book collection
+ addUser() : Add new library members
+ borrowBook() / returnBook() : Process borrowing and returning
+searchByTitle() : Locate books by name
+
+Design applied
+
+Encapsulation: All class members are private; access is controlled via public methods.
+Abstraction: Internal operations of Library, Book, and User are hidden; only essential actions are exposed.
+Composition: Library contains Book and User objects to model “has-a” relationships.
+Modularity:Code is divided into multiple files (.h and .cpp) to maintain readability and separation of concerns.
+
+ Testing and Validation
+
+*Unit tests are written in LibraryTests.cpp.
+ Both success and failure scenarios are tested, ensuring robustness of borrowing, returning, and searching functionalities.
+
+HOW IT WORKS
+1. Add users and books to the system.
+2. A user borrows a book → system updates isBorrowed and user’s borrowed list.
+3. User returns the book → system marks the book as available again.
+4. Search books by title to check availability.
+
